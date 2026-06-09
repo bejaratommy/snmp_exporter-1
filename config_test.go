@@ -123,6 +123,28 @@ func TestEnvSecretsMissing(t *testing.T) {
 	}
 }
 
+// Setting retries on one module must not affect other modules.
+func TestModuleRetriesAreIndependent(t *testing.T) {
+	sc := &SafeConfig{}
+	err := sc.ReloadConfig(nopLogger, []string{"testdata/snmp-with-retries.yml"}, false)
+	if err != nil {
+		t.Fatalf("Error loading config %v: %v", "testdata/snmp-with-retries.yml", err)
+	}
+
+	sc.mu.RLock()
+	defer sc.mu.RUnlock()
+
+	if got := *sc.C.Modules["module_zero_retries"].WalkParams.Retries; got != 0 {
+		t.Errorf("module_zero_retries: expected retries 0, got %d", got)
+	}
+
+	// A module that does not override retries must keep the default value,
+	// regardless of what other modules set.
+	if got := *sc.C.Modules["module_default_retries"].WalkParams.Retries; got != 3 {
+		t.Errorf("module_default_retries: expected default retries 3, got %d", got)
+	}
+}
+
 // When SNMPv2 was specified without credentials
 func TestEnvSecretsNotSpecified(t *testing.T) {
 	sc := &SafeConfig{}

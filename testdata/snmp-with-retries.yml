@@ -1,0 +1,16 @@
+modules:
+  module_default_retries:
+    walk:
+    - 1.1.1.1.1.1
+    metrics:
+    - name: testMetric
+      oid: 1.1.1.1.1
+      type: gauge
+  module_zero_retries:
+    retries: 0
+    walk:
+    - 1.1.1.1.1.1
+    metrics:
+    - name: testMetric
+      oid: 1.1.1.1.1
+      type: gauge

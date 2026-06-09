@@ -140,6 +140,12 @@ type Module struct {
 
 func (c *Module) UnmarshalYAML(unmarshal func(any) error) error {
 	*c = DefaultModule
+	// DefaultModule shares its Retries pointer with the package-level
+	// defaultRetries, so give each module its own copy. Otherwise unmarshaling
+	// retries for one module would mutate the shared default and change retries
+	// for every other module too.
+	retries := *DefaultWalkParams.Retries
+	c.WalkParams.Retries = &retries
 	type plain Module
 	return unmarshal((*plain)(c))
 }
