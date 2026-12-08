@@ -1,3 +1,7 @@
+## Unreleased
+
+* [BUGFIX] Load the default configuration in container images when custom command-line flags are passed.
+
 ## 0.31.0 / 2026-10-25
 
 BREAKING CHANGES:
