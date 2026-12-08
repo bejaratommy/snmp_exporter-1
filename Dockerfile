@@ -20,6 +20,6 @@ COPY LICENSE        /LICENSE
 COPY NOTICE         /NOTICE
 
 
+WORKDIR     /etc/snmp_exporter
 EXPOSE      9116
 ENTRYPOINT  [ "/bin/snmp_exporter" ]
-CMD         [ "--config.file=/etc/snmp_exporter/snmp.yml" ]
